@@ -1,6 +1,6 @@
 namespace Donors777.API.Constants
 {
-    // Codigos HTTP en int para mandarlos directo al ResponseDto y en las excepciones
+    // Códigos HTTP en int para mandarlos directo al ResponseDto y en las excepciones
     // sin estar haciendo cast del enum de .NET cada vez
     public class HttpStatusCode
     {

@@ -1,11 +1,11 @@
 info:
-  name: Create Donors
+  name: Todas las Solicitudes
   type: http
-  seq: 3
+  seq: 6
 
 http:
-  method: POST
-  url: ""
+  method: GET
+  url: http://localhost:5145/
   auth: inherit
 
 settings:
