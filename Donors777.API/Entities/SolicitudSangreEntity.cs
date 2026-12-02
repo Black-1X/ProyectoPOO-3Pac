@@ -34,9 +34,8 @@ namespace Donors777.API.Entities
         [Column("status")]
         public bool Status { get; set; } = true;
 
-        // será null mientras no tenga un donador asignado
         [Column("donor_id")]
-        public string? DonadorId { get; set; }
+        public int? DonadorId { get; set; }
 
         public virtual DonadorEntity? Donador { get; set; } //aquí se establece la relación con el donador asignado, si existe
     }
