@@ -1,7 +1,32 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Donors777.API.Dtos.SolicitudesSangre
 {
+    // Datos que se piden para registrar una nueva solicitud de sangre
     public class CreateSolicitudSangreDto
     {
-        
+        [Required(ErrorMessage = "El nombre es obligatorio")]
+        [MaxLength(50)]
+        public string? FirstName { get; set; }
+
+        [Required(ErrorMessage = "El apellido es obligatorio")]
+        [MaxLength(50)]
+        public string? LastName { get; set; }
+
+        [Required(ErrorMessage = "El tipo de sangre es obligatorio")]
+        [RegularExpression("^(A|B|AB|O)[+-]$", ErrorMessage = "Tipo de sangre invalido (ej: O+, A-, AB+)")]
+        public string? BloodType { get; set; }
+
+        [Required(ErrorMessage = "El hospital es obligatorio")]
+        [MaxLength(100)]
+        public string? Hospital { get; set; }
+
+        [Required(ErrorMessage = "El contacto es obligatorio")]
+        [MaxLength(50)]
+        public string? Contact { get; set; }
+
+        [Required(ErrorMessage = "La ciudad es obligatoria")]
+        [MaxLength(50)]
+        public string? City { get; set; }
     }
 }
