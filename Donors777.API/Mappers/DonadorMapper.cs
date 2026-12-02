@@ -19,7 +19,7 @@ namespace Donors777.API.Mappers
                 Correo = dto.Correo?.Trim(),
                 FechaNacimiento = dto.FechaNacimiento,
                 Disponible = true,
-                FechaCreacion = DateTime.UtcNow
+                FechaCreación = DateTime.UtcNow
             };
         }
 
@@ -33,9 +33,9 @@ namespace Donors777.API.Mappers
             entity.Telefono = dto.Telefono?.Trim();
             entity.Correo = dto.Correo?.Trim();
             entity.FechaNacimiento = dto.FechaNacimiento;
-            entity.FechaUltimaDonacion = dto.FechaUltimaDonacion;
+            entity.FechaUltimaDonación = dto.FechaUltimaDonacion;
             entity.Disponible = dto.Disponible;
-            entity.FechaActualizacion = DateTime.UtcNow;
+            entity.FechaActualización = DateTime.UtcNow;
         }
 
         // Pasa de entidad a ResponseDonadorDto para devolverlo en la API
@@ -51,9 +51,9 @@ namespace Donors777.API.Mappers
                 Telefono = entity.Telefono,
                 Correo = entity.Correo,
                 FechaNacimiento = entity.FechaNacimiento,
-                FechaUltimaDonacion = entity.FechaUltimaDonacion,
+                FechaUltimaDonacion = entity.FechaUltimaDonación,
                 Disponible = entity.Disponible,
-                FechaCreacion = entity.FechaCreacion
+                FechaCreacion = entity.FechaCreación
             };
         }
 
