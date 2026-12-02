@@ -1,11 +1,11 @@
 info:
-  name: Remove Donors
+  name: Crear Solicitud
   type: http
-  seq: 4
+  seq: 8
 
 http:
-  method: DELETE
-  url: ""
+  method: POST
+  url: http://localhost:5145/
   auth: inherit
 
 settings:

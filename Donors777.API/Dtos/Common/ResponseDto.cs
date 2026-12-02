@@ -1,6 +1,6 @@
 namespace Donors777.API.Dtos.Common
 {
-    // Estructura estandar para devolver todas las respuestas de la API
+    // Estructura estándar para devolver todas las respuestas de la API
     public class ResponseDto<T>
     {
         public int StatusCode { get; set; }
