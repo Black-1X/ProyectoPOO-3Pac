@@ -5,7 +5,7 @@ namespace Donors777.API.Dtos.Common
     {
         public int StatusCode { get; set; }
         public bool Status { get; set; }
-        public string Message { get; set; } = string.Empty;
+        public string? Message { get; set; }
         public T? Data { get; set; }
     }
 }
