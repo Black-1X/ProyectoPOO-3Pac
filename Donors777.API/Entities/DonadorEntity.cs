@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Donors777.API.Entities
 {
-    // Tabla de donadores en la base de datos
+    // Tabla de donadores en  base de datos
     public class DonadorEntity : BaseEntity
     {
         [Required]
@@ -23,13 +23,13 @@ namespace Donors777.API.Entities
 
         [Required]
         [MaxLength(20)]
-        public string? Teléfono { get; set; }
+        public string? Telefono { get; set; }
 
         [MaxLength(100)]
         public string? Correo { get; set; }
 
         public DateTime FechaNacimiento { get; set; }
-        public DateTime? FechaUltimaDonación { get; set; }
+        public DateTime? FechaUltimaDonacion { get; set; }
 
         // Por defecto entra disponible para donar
         public bool Disponible { get; set; } = true;

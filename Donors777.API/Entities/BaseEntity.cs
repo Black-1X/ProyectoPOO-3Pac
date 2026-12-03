@@ -7,7 +7,7 @@ namespace Donors777.API.Entities
     {
         [Key]
         public int Id { get; set; }
-        public DateTime FechaCreación { get; set; } = DateTime.UtcNow;
-        public DateTime? FechaActualización { get; set; }
+       public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
+       public DateTime? FechaActualizacion { get; set; }
     }
 }

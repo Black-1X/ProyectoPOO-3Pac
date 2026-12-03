@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace Donors777.API.Entities
 {
-    public class CentroDonacionEntity
+    public class CentroDonaciónEntity
     {
         
     }
