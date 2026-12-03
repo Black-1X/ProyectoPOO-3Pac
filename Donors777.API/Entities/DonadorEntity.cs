@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Donors777.API.Entities
 {
-    // Tabla de donadores en la base de datos
+    // Tabla de donadores en  base de datos
     public class DonadorEntity : BaseEntity
     {
         [Required]
