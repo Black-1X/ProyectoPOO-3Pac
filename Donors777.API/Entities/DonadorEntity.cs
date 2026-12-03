@@ -29,7 +29,7 @@ namespace Donors777.API.Entities
         public string? Correo { get; set; }
 
         public DateTime FechaNacimiento { get; set; }
-        public DateTime? FechaUltimaDonación { get; set; }
+        public DateTime? FechaUltimaDonacion { get; set; }
 
         // Por defecto entra disponible para donar
         public bool Disponible { get; set; } = true;

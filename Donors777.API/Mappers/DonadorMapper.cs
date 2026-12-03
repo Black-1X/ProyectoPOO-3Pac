@@ -3,43 +3,10 @@ using Donors777.API.Entities;
 
 namespace Donors777.API.Mappers
 {
-    // Convierte entre DonadorEntity y los DTOs
     public static class DonadorMapper
     {
-        // Pasa de CreateDonadorDto a entidad para guardarlo
-        public static DonadorEntity ToEntity(CreateDonadorDto dto)
-        {
-            return new DonadorEntity
-            {
-                Nombre = dto.Nombre?.Trim(),
-                Apellido = dto.Apellido?.Trim(),
-                DNI = dto.DNI?.Trim(),
-                TipoSangre = dto.TipoSangre?.Trim().ToUpper(),
-                Telefono = dto.Telefono?.Trim(),
-                Correo = dto.Correo?.Trim(),
-                FechaNacimiento = dto.FechaNacimiento,
-                Disponible = true,
-                FechaCreación = DateTime.UtcNow
-            };
-        }
-
-        // Actualiza los datos de un donador que ya existe
-        public static void UpdateEntity(DonadorEntity entity, UpdateDonadorDto dto)
-        {
-            entity.Nombre = dto.Nombre?.Trim();
-            entity.Apellido = dto.Apellido?.Trim();
-            entity.DNI = dto.DNI?.Trim();
-            entity.TipoSangre = dto.TipoSangre?.Trim().ToUpper();
-            entity.Telefono = dto.Telefono?.Trim();
-            entity.Correo = dto.Correo?.Trim();
-            entity.FechaNacimiento = dto.FechaNacimiento;
-            entity.FechaUltimaDonación = dto.FechaUltimaDonacion;
-            entity.Disponible = dto.Disponible;
-            entity.FechaActualización = DateTime.UtcNow;
-        }
-
-        // Pasa de entidad a ResponseDonadorDto para devolverlo en la API
-        public static ResponseDonadorDto ToResponseDto(DonadorEntity entity)
+        // Pasa de entidad a DTO para ver un donador
+        public static ResponseDonadorDto EntityToOneDto(DonadorEntity entity)
         {
             return new ResponseDonadorDto
             {
@@ -51,16 +18,61 @@ namespace Donors777.API.Mappers
                 Telefono = entity.Telefono,
                 Correo = entity.Correo,
                 FechaNacimiento = entity.FechaNacimiento,
-                FechaUltimaDonacion = entity.FechaUltimaDonación,
+                FechaUltimaDonacion = entity.FechaUltimaDonacion,
                 Disponible = entity.Disponible,
-                FechaCreacion = entity.FechaCreación
+                FechaCreacion = entity.FechaCreacion
             };
         }
 
-        // Convierte una lista de entidades a lista de DTOs
-        public static List<ResponseDonadorDto> ToResponseDtoList(List<DonadorEntity> entities)
+        // Pasa del DTO de crear a la entidad
+        public static DonadorEntity CreateDtoToEntity(CreateDonadorDto dto)
         {
-            return entities.Select(ToResponseDto).ToList();
+            return new DonadorEntity
+            {
+                Nombre = dto.Nombre,
+                Apellido = dto.Apellido,
+                DNI = dto.DNI,
+                TipoSangre = dto.TipoSangre,
+                Telefono = dto.Telefono,
+                Correo = dto.Correo,
+                FechaNacimiento = dto.FechaNacimiento,
+                Disponible = true
+            };
+        }
+
+        // Actualiza la entidad con los datos del DTO de editar
+        public static DonadorEntity EditDtoToEntity(UpdateDonadorDto dto, DonadorEntity entity)
+        {
+            entity.Nombre = dto.Nombre;
+            entity.Apellido = dto.Apellido;
+            entity.DNI = dto.DNI;
+            entity.TipoSangre = dto.TipoSangre;
+            entity.Telefono = dto.Telefono;
+            entity.Correo = dto.Correo;
+            entity.FechaNacimiento = dto.FechaNacimiento;
+            entity.FechaUltimaDonacion = dto.FechaUltimaDonacion;
+            entity.Disponible = dto.Disponible;
+
+            return entity;
+        }
+
+        // Convierte una lista de entidades a lista de DTOs
+        public static List<ResponseDonadorDto> ListEntityToListDto(List<DonadorEntity> entities)
+        {
+            return entities.Select(entity => new ResponseDonadorDto
+            {
+                Id = entity.Id,
+                Nombre = entity.Nombre,
+                Apellido = entity.Apellido,
+                DNI = entity.DNI,
+                TipoSangre = entity.TipoSangre,
+                Telefono = entity.Telefono,
+                Correo = entity.Correo,
+                FechaNacimiento = entity.FechaNacimiento,
+                FechaUltimaDonacion = entity.FechaUltimaDonacion,
+                Disponible = entity.Disponible,
+                FechaCreacion = entity.FechaCreacion
+            }).ToList();
         }
     }
 }
